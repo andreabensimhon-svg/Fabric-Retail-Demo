@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Fabric
+.lakehouse/
+.warehouse/
+
+# Logs
+*.log
+logs/
+
+# Secrets
+*.key
+*.pem
+secrets.json
+connection_strings.txt

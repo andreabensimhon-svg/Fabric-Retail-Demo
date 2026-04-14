@@ -1,0 +1,39 @@
+product_id,name,category,subcategory,price
+PRESS-001,Daily News,Press,Newspaper,2.5
+PRESS-002,Sports Weekly,Press,Magazine,4.5
+PRESS-003,Business Today,Press,Magazine,5.9
+PRESS-004,Travel Guide,Press,Guide,8.9
+SNACK-001,Classic Sandwich,Food,Sandwich,5.5
+SNACK-002,Chicken Wrap,Food,Sandwich,6.2
+SNACK-003,Caesar Salad,Food,Salad,7.9
+SNACK-004,Chips Original,Food,Chips,2.5
+SNACK-005,Chocolate Bar,Food,Candy,2.1
+SNACK-006,Mixed Nuts,Food,Snack,4.5
+SNACK-007,Fresh Croissant,Food,Bakery,2.2
+SNACK-008,Energy Bar,Food,Snack,3.2
+DRINK-001,Spring Water 50cl,Beverages,Water,2.5
+DRINK-002,Sparkling Water 50cl,Beverages,Water,2.8
+DRINK-003,Cola Classic 33cl,Beverages,Soda,3.5
+DRINK-004,Cola Zero 33cl,Beverages,Soda,3.5
+DRINK-005,Orange Juice 25cl,Beverages,Juice,3.2
+DRINK-006,Energy Drink 25cl,Beverages,Energy,3.9
+DRINK-007,Espresso Coffee,Beverages,Coffee,2.8
+DRINK-008,Latte Coffee,Beverages,Coffee,4.5
+REG-001,Artisan Honey 250g,Regional,Food,12.9
+REG-002,Local Wine Bottle,Regional,Wine,18.5
+REG-003,Gourmet Biscuits Box,Regional,Food,9.9
+REG-004,Premium Olive Oil 50cl,Regional,Food,15.9
+REG-005,Craft Beer Pack,Regional,Beer,12.5
+REG-006,Artisan Cheese Selection,Regional,Food,22.0
+COSM-001,Signature Perfume 50ml,Cosmetics,Perfume,79.0
+COSM-002,Classic Cologne 60ml,Cosmetics,Perfume,69.0
+COSM-003,Luxury Face Cream,Cosmetics,Skincare,45.0
+COSM-004,Premium Lip Balm Set,Cosmetics,Skincare,18.0
+ACC-001,Universal Adapter,Accessories,Tech,15.0
+ACC-002,Travel Pillow,Accessories,Comfort,19.0
+ACC-003,Sleep Mask,Accessories,Comfort,12.0
+ACC-004,USB-C Charger,Accessories,Tech,25.0
+ACC-005,Earbuds Basic,Accessories,Tech,18.0
+ACC-006,Toiletry Bag,Accessories,Bags,22.0
+ACC-007,Sunglasses Classic,Accessories,Fashion,35.0
+ACC-008,Travel Umbrella,Accessories,Essentials,14.0

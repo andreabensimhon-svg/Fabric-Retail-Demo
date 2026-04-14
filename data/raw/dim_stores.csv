@@ -1,0 +1,11 @@
+store_id,name,region,type,zone
+PS-A6-SOUTH,PitStop A6 Sud,Sud-Est,Express,Highway
+PS-A6-NORTH,PitStop A6 Nord,Centre,Express,Highway
+RS-A6-SOUTH,Regional Select A6 Sud,Sud-Est,Premium,Highway
+PS-A1-EAST,PitStop A1 Est,Nord,Express,Highway
+RS-A1-WEST,Regional Select A1 Ouest,Nord,Premium,Highway
+PS-A10-CENTRAL,PitStop A10 Centre,Ouest,Express,Highway
+PS-HUB-EAST,PitStop Hub Est,Est,Express,Hub
+RS-HUB-CENTRAL,Regional Select Hub Central,Centre,Premium,Hub
+PS-METRO-NORTH,PitStop Metro Nord,Nord,Express,Urban
+PS-METRO-SOUTH,PitStop Metro Sud,Sud,Express,Urban

@@ -1,0 +1,129 @@
+// ============================================
+// KQL Queries - Real-Time Analytics
+// ============================================
+
+// ============================================
+// 1. REAL-TIME SALES
+// ============================================
+
+// Sales last 5 minutes by store
+SalesRT
+| where event_time > ago(5m)
+| summarize 
+    transactions = count(),
+    revenue = sum(total_amount),
+    avg_basket = avg(total_amount)
+    by store_id
+| order by revenue desc
+
+// Revenue per minute (live chart)
+SalesRT
+| where event_time > ago(1h)
+| summarize revenue = sum(total_amount) by bin(event_time, 1m)
+| render timechart
+
+// Top 5 products last hour
+SalesRT
+| where event_time > ago(1h)
+| summarize qty_sold = sum(quantity), revenue = sum(total_amount) by product_name
+| top 5 by qty_sold
+| render barchart
+
+// ============================================
+// 2. ALERTS & ANOMALIES
+// ============================================
+
+// Alert: Revenue drop > 50%
+let hourly_avg = toscalar(
+    SalesRT
+    | where event_time between (ago(7d) .. ago(1h))
+    | summarize avg(total_amount)
+);
+SalesRT
+| where event_time > ago(1h)
+| summarize current_revenue = sum(total_amount)
+| extend threshold = hourly_avg * 0.5
+| where current_revenue < threshold
+| project Alert = "Low revenue alert", current_revenue, threshold
+
+// Alert: Product sales spike (potential stock issue)
+SalesRT
+| where event_time > ago(30m)
+| summarize recent_sales = sum(quantity) by product_name, product_id
+| join kind=inner (
+    SalesRT
+    | where event_time between (ago(7d) .. ago(30m))
+    | summarize avg_sales = avg(quantity) by product_id
+) on product_id
+| where recent_sales > avg_sales * 3
+| project product_name, recent_sales, avg_sales, spike_ratio = round(recent_sales / avg_sales, 1)
+
+// ============================================
+// 3. COMPARISONS
+// ============================================
+
+// Express vs Premium stores
+SalesRT
+| where event_time > ago(1d)
+| summarize 
+    transactions = count(),
+    revenue = sum(total_amount),
+    avg_basket = round(avg(total_amount), 2)
+    by store_type
+| render piechart
+
+// By zone (Highway vs Hub vs Urban)
+SalesRT
+| where event_time > ago(1d)
+| summarize 
+    transactions = count(),
+    revenue = sum(total_amount)
+    by store_zone
+
+// Payment methods
+SalesRT
+| where event_time > ago(1d)
+| summarize count() by payment_method
+| render piechart
+
+// ============================================
+// 4. TRENDS
+// ============================================
+
+// Hourly trend 24h
+SalesRT
+| where event_time > ago(24h)
+| summarize revenue = sum(total_amount) by bin(event_time, 1h)
+| render timechart with (title="Hourly Revenue - 24h")
+
+// Today vs Yesterday
+let today_rev = toscalar(SalesRT | where event_time > ago(1d) | summarize sum(total_amount));
+let yesterday_rev = toscalar(SalesRT | where event_time between (ago(2d) .. ago(1d)) | summarize sum(total_amount));
+print today = today_rev, yesterday = yesterday_rev, change_pct = round((today_rev - yesterday_rev) / yesterday_rev * 100, 1)
+
+// ============================================
+// 5. AGENT QUERIES
+// ============================================
+
+// "What are today's sales?"
+SalesRT
+| where event_time > startofday(now())
+| summarize 
+    Transactions = count(),
+    Revenue = round(sum(total_amount), 2),
+    AvgBasket = round(avg(total_amount), 2)
+
+// "What are the best sellers?"
+SalesRT
+| where event_time > ago(1d)
+| summarize qty = sum(quantity), revenue = round(sum(total_amount), 2) by product_name
+| top 10 by qty
+| project Product = product_name, Quantity = qty, Revenue = revenue
+
+// "How is store PS-A6-SOUTH doing?"
+SalesRT
+| where event_time > startofday(now()) and store_id == "PS-A6-SOUTH"
+| summarize 
+    Transactions = count(),
+    Revenue = round(sum(total_amount), 2),
+    Items = sum(quantity)

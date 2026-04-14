@@ -1,0 +1,36 @@
+// ============================================
+// KQL Database Setup - Retail Demo
+// ============================================
+
+// Table des transactions temps réel
+.create table SalesRT (
+    transaction_id: string,
+    event_time: datetime,
+    store_id: string,
+    store_type: string,
+    store_zone: string,
+    product_id: string,
+    product_name: string,
+    quantity: int,
+    unit_price: real,
+    total_amount: real,
+    payment_method: string
+)
+
+// Mapping JSON pour Eventstream
+.create table SalesRT ingestion json mapping 'SalesRT_mapping' '[
+    {"column":"transaction_id", "path":"$.transaction_id"},
+    {"column":"event_time", "path":"$.event_time"},
+    {"column":"store_id", "path":"$.store_id"},
+    {"column":"store_type", "path":"$.store_type"},
+    {"column":"store_zone", "path":"$.store_zone"},
+    {"column":"product_id", "path":"$.product_id"},
+    {"column":"product_name", "path":"$.product_name"},
+    {"column":"quantity", "path":"$.quantity"},
+    {"column":"unit_price", "path":"$.unit_price"},
+    {"column":"total_amount", "path":"$.total_amount"},
+    {"column":"payment_method", "path":"$.payment_method"}
+]'
+
+// Rétention 30 jours
+.alter table SalesRT policy retention "{'SoftDeletePeriod': '30.00:00:00', 'Recoverability':'Enabled'}"
